@@ -16,7 +16,7 @@ const Weather = ({ user }) => {
         async (position) => {
           const { latitude, longitude } = position.coords;
           const result = await getWeatherByCoords(latitude, longitude);
-          
+
           if (result.success) {
             setWeather(result.data);
             setCity(result.data.name);
@@ -38,19 +38,19 @@ const Weather = ({ user }) => {
 
   const searchWeather = async (cityName) => {
     if (!cityName.trim()) return;
-    
+
     setLoading(true);
     setError('');
-    
+
     const result = await getWeatherByCity(cityName);
-    
+
     if (result.success) {
       setWeather(result.data);
       setCity(result.data.name);
     } else {
       setError(result.error);
     }
-    
+
     setLoading(false);
   };
 
@@ -97,7 +97,7 @@ const Weather = ({ user }) => {
             🔍 Buscar
           </button>
         </form>
-        
+
         <button onClick={getCurrentLocation} className="location-button">
           📍 Mi Ubicación
         </button>
@@ -122,19 +122,19 @@ const Weather = ({ user }) => {
           <div className="weather-main">
             <h2>{city}</h2>
             <p className="date">{formatDate(weather.dt)}</p>
-            
+
             <div className="weather-info">
               <div className="weather-icon">
-                <img 
-                  src={getWeatherIcon(weather.weather[0].icon)} 
+                <img
+                  src={getWeatherIcon(weather.weather[0].icon)}
                   alt={weather.weather[0].description}
                 />
                 <p className="description">
-                  {weather.weather[0].description.charAt(0).toUpperCase() + 
-                   weather.weather[0].description.slice(1)}
+                  {weather.weather[0].description.charAt(0).toUpperCase() +
+                    weather.weather[0].description.slice(1)}
                 </p>
               </div>
-              
+
               <div className="temperature">
                 <span className="temp-main">{Math.round(weather.main.temp)}°C</span>
                 <div className="temp-details">
@@ -148,13 +148,10 @@ const Weather = ({ user }) => {
           <div className="weather-details">
             <div className="detail-item">
               <span className="detail-label">💨 Viento</span>
-<<<<<<< HEAD
+              {/* Se eliminan los marcadores de conflicto y se deja la versión más robusta */}
               <span className="detail-value">
                 {weather.wind?.speed != null ? `${weather.wind.speed} m/s` : "No disponible"}
               </span>
-=======
->>>>>>> f8111109a (encriptacion)
-              <span className="detail-value">{weather.wind.speed} m/s</span>
             </div>
             <div className="detail-item">
               <span className="detail-label">💧 Humedad</span>

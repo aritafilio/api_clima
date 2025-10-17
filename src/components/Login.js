@@ -2,11 +2,7 @@ import React, { useState } from 'react';
 import { loginUser } from '../firebase/auth';
 import './Auth.css';
 
-<<<<<<< HEAD
-const Login = ({ onLoginSuccess }) => {
-=======
 const Login = ({ onLoginSuccess, onSwitchToRegister }) => {
->>>>>>> f8111109a (encriptacion)
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -19,7 +15,7 @@ const Login = ({ onLoginSuccess, onSwitchToRegister }) => {
       ...formData,
       [e.target.name]: e.target.value
     });
-    setError(''); 
+    setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -28,13 +24,13 @@ const Login = ({ onLoginSuccess, onSwitchToRegister }) => {
     setError('');
 
     const result = await loginUser(formData.email, formData.password);
-    
+
     if (result.success) {
       onLoginSuccess(result.user);
     } else {
-      setError(result.error);
+      setError(result.error || 'Ocurrió un error al iniciar sesión.');
     }
-    
+
     setLoading(false);
   };
 
@@ -55,7 +51,7 @@ const Login = ({ onLoginSuccess, onSwitchToRegister }) => {
               placeholder="tu@email.com"
             />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="password">Contraseña</label>
             <input
@@ -70,35 +66,30 @@ const Login = ({ onLoginSuccess, onSwitchToRegister }) => {
           </div>
 
           {error && <div className="error-message">{error}</div>}
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             className="auth-button"
             disabled={loading}
           >
             {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
           </button>
         </form>
-<<<<<<< HEAD
-=======
 
         <div className="auth-footer">
           <p>¿No tienes cuenta?</p>
-          <button 
-            type="button"  
+          <button
+            type="button"
             onClick={onSwitchToRegister}
           >
             Registrarse
           </button>
         </div>
->>>>>>> f8111109a (encriptacion)
+        {/* El comentario "f8111109a (encriptacion)" ha sido eliminado de esta posición. */}
       </div>
     </div>
   );
 };
 
 export default Login;
-<<<<<<< HEAD
 
-=======
->>>>>>> f8111109a (encriptacion)
