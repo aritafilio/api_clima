@@ -2,11 +2,8 @@ import React, { useState } from 'react';
 import { registerUser } from '../firebase/auth';
 import './Auth.css';
 
-<<<<<<< HEAD
-const Register = ({ onRegisterSuccess }) => {
-=======
+// Se mantiene la declaración de la función con ambas props.
 const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
->>>>>>> f8111109a (encriptacion)
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -20,28 +17,19 @@ const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
       ...formData,
       [e.target.name]: e.target.value
     });
-<<<<<<< HEAD
+    // Se mantiene la versión más completa (limpia error al cambiar input)
     setError(''); 
-=======
-    setError(''); // limpia error al cambiar input
->>>>>>> f8111109a (encriptacion)
   };
 
   const validateForm = () => {
     if (formData.password !== formData.confirmPassword) {
-<<<<<<< HEAD
-      setError('Las contraseñas no coinciden');
-      return false;
-    }
-    if (formData.password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres');
-=======
+      // Se mantiene la versión con el emoji para una mejor UX.
       setError('❌ Las contraseñas no coinciden');
       return false;
     }
     if (formData.password.length < 6) {
+      // Se mantiene la versión con el emoji para una mejor UX.
       setError('❌ La contraseña debe tener al menos 6 caracteres');
->>>>>>> f8111109a (encriptacion)
       return false;
     }
     return true;
@@ -57,16 +45,7 @@ const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
       return;
     }
 
-<<<<<<< HEAD
-    const result = await registerUser(formData.email, formData.password);
-    
-    if (result.success) {
-      onRegisterSuccess(result.user);
-    } else {
-      setError(result.error);
-    }
-    
-=======
+    // Se mantiene la versión que usa try/catch para un mejor manejo de errores.
     try {
       const result = await registerUser(formData.email, formData.password);
 
@@ -82,7 +61,6 @@ const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
       setError('❌ Error inesperado al registrar');
     }
 
->>>>>>> f8111109a (encriptacion)
     setLoading(false);
   };
 
@@ -103,7 +81,7 @@ const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
               placeholder="tu@email.com"
             />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="password">Contraseña</label>
             <input
@@ -131,32 +109,26 @@ const Register = ({ onRegisterSuccess, onSwitchToLogin }) => {
           </div>
 
           {error && <div className="error-message">{error}</div>}
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             className="auth-button"
             disabled={loading}
           >
             {loading ? 'Registrando...' : 'Registrarse'}
           </button>
         </form>
-<<<<<<< HEAD
-=======
 
+        {/* Se incluye el footer para cambiar a Iniciar Sesión. */}
         <div className="auth-footer">
           <p>¿Ya tienes cuenta?</p>
           <button type="button" onClick={onSwitchToLogin}>
             Iniciar Sesión
           </button>
         </div>
->>>>>>> f8111109a (encriptacion)
       </div>
     </div>
   );
 };
 
 export default Register;
-<<<<<<< HEAD
-
-=======
->>>>>>> f8111109a (encriptacion)
